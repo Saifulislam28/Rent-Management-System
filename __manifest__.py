@@ -1,0 +1,25 @@
+{
+    'name': 'Rent Management System',
+    'version': '1.0',
+    'author': 'Saif Ul Islam', 
+    'license': 'LGPL-3',      
+    'category': 'Operations',
+    'summary': 'Manage Buildings, Portions, and Tenants with Rent Tracking',
+    'depends': ['base', 'mail', 'hr'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/menu_view.xml',          
+        'views/tenant_view.xml',      
+        'views/building_view.xml',
+        'views/portion_view.xml',
+        'views/announcement_view.xml',
+        'views/subscription_view.xml',
+        'report/report_action.xml',
+        'report/tenant_report.xml',
+        'wizard/portion_suggest_view.xml'
+    ],
+    'installable': True,
+    'application': True, 
+    'auto_install': False,
+}

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="email_template_rent_reminder" model="mail.template">
+        <field name="name">Rent Reminder: Tenant</field>
+        <field name="model_id" ref="model_rm_tenant"/>
+        <field name="subject">Rent Reminder - {{ object.building_id.name }}</field>
+        <field name="email_from">{{ object.building_id.owner_id.email }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif;">
+                <p>Dear <t t-out="object.name"/>,</p>
+                <p>This is a friendly reminder that your rent for <b><t t-out="object.portion_id.name"/></b> 
+                is due soon. Please ensure payment of <b><t t-out="object.rent_amount"/></b>.</p>
+                <p>Thank you!</p>
+            </div>
+        </field>
+    </record>
+
+
+    <record id="email_template_announcement" model="mail.template">
+        <field name="name">General Announcement</field>
+        <field name="model_id" ref="model_rm_announcement"/>
+        <field name="subject">Important Announcement Update: {{object.name}}</field>
+        <field name="body_html" type="html">
+        <div style="padding: 20px; border: 1px solid #eee; font-family: sans-serif;">
+            <h2 style="color: #37d8b8;"><t t-out="object.name"/></h2>
+            <p>Dear Tenant,</p>
+            <div>
+                <t t-out="object.message"/>
+            </div>
+            <p style="margin-top: 20px; font-size: 12px; color: #777;">
+                This is an official announcement from your Landlord.
+            </p>
+        </div>
+        </field>
+    </record>
+
+    <record id="ir_cron_rent_reminder_action" model="ir.cron">
+        <field name="name">Rent Manager: Daily Reminder Check</field>
+        <field name="model_id" ref="model_rm_tenant"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_rent_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_auto_generate_rent_records" model="ir.cron">
+    <field name="name">Rent Manager: Auto-Generate Monthly Records</field>
+    <field name="model_id" ref="model_rm_tenant"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_generate_monthly_rent_records()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">months</field>
+    <field name="nextcall" eval="(datetime.now().replace(day=1, hour=0, minute=0, second=0) + relativedelta(months=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    <field name="active" eval="True"/>
+</record>
+
+
+    <record id="view_users_form_inherit_rent_manager" model="ir.ui.view">
+    <field name="name">res.users.form.inherit.rent.manager</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//field[@name='login']" position="after">
+            <group string="Rent Management Subscription">
+                <field name="plan_id" placeholder="Assign Subscription Plan"/>
+            </group>
+        </xpath>
+    </field>
+</record>
+
+<record id="view_rm_tenant_form" model="ir.ui.view">
+        <field name="name">rm.tenant.form</field>
+        <field name="model">rm.tenant</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_vacate_portion" 
+                            string="Vacate Portion" 
+                            type="object" 
+                            class="oe_highlight"
+                            confirm="Are you sure you want to vacate this portion?"/>
+                    
+                    <button name="action_open_suggestion_wizard" 
+                    string="AI Suggestion" 
+                    type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Tenant Details">
+                            <field name="user_id" readonly="1"/>
+                            <field name="name"/>
+                            <field name="cnic"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="Rent Info">
+                            <field name="building_id"/>
+                            <field name="portion_id" domain="[('building_id', '=', building_id), ('is_occupied', '=', False)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="rent_amount"/>
+                            <field name="tax_amount"/>
+                            <field name="rent_due_day"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payment History">
+                            <field name="rent_record_ids">
+                                <list>
+                                    <field name="month"/>
+                                    <field name="amount"/>
+                                    <field name="is_paid"/>
+                                    <field name="paid_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_rm_tenant" model="ir.actions.act_window">
+        <field name="name">Tenants</field>
+        <field name="res_model">rm.tenant</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_rm_tenants" name="Tenants" parent="menu_rm_root" action="action_rm_tenant" sequence="10"/>
+
+   
+</odoo>

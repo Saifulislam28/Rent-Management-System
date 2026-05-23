@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rm_portion_list" model="ir.ui.view">
+    <field name="name">rm.portion.list</field>
+    <field name="model">rm.portion</field>
+    <field name="arch" type="xml">
+        <list string="Portions"  sample="1">
+            <field name="name"/>
+            <field name="building_id" optional="show"/>
+            <field name="floor"/>
+            <field name="size"/>
+            <field name="is_occupied" widget="boolean_toggle"/>
+        </list>
+    </field>
+</record>
+
+
+<record id="action_rm_portion" model="ir.actions.act_window">
+    <field name="name">Portions</field>
+    <field name="res_model">rm.portion</field>
+    <field name="view_mode">list,form</field>
+</record>
+
+<menuitem id="menu_rm_portions" name="Portions" parent="menu_rm_root" action="action_rm_portion" sequence="25"/>
+
+
+</odoo>

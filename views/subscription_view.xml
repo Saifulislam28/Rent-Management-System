@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+<record id="view_rm_plan_list" model="ir.ui.view">
+    <field name="name">rm.subscription.plan.list</field>
+    <field name="model">rm.subscription.plan</field>
+    <field name="arch" type="xml">
+        <list>
+            <field name="name"/>
+            <field name="max_buildings"/>
+            <field name="max_portions"/>
+            <field name="max_tenants"/>
+            <field name="max_announcements"/>
+        </list>
+    </field>
+</record>
+
+<record id="action_rm_plans" model="ir.actions.act_window">
+    <field name="name">Subscription Plans</field>
+    <field name="res_model">rm.subscription.plan</field>
+    <field name="view_mode">list</field>
+</record>
+
+<menuitem id="menu_rm_plans" name="Plans" parent="menu_rm_root" action="action_rm_plans" groups="Rent_Management_System.group_rent_admin" sequence="100"/>
+
+
+</odoo>

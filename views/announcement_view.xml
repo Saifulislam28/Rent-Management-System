@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_rm_announcement_form" model="ir.ui.view">
+    <field name="name">rm.announcement.form</field>
+    <field name="model">rm.announcement</field>
+    <field name="arch" type="xml">
+        <form>
+            <header>
+                <button name="action_send_announcement" string="Send Announcement" 
+                        type="object" class="btn-primary" 
+                        invisible="state == 'sent'"/>
+                <field name="state" widget="statusbar"/>
+            </header>
+            <sheet>
+                <group>
+                    <field name="name" placeholder="E.g. Electricity Maintenance"/>
+                    <field name="target_type"/>
+                    
+                    <field name="building_id" invisible="target_type != 'building'" required="target_type == 'building'"/>
+                    <field name="portion_id" invisible="target_type != 'portion'" required="target_type == 'portion'"/>
+                    <field name="tenant_id" invisible="target_type != 'single'" required="target_type == 'single'"/>
+                </group>
+                <group string="Content">
+                    <field name="message" widget="html" nolabel="1"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+<record id="action_rm_announcement" model="ir.actions.act_window">
+    <field name="name">Announcements</field>
+    <field name="res_model">rm.announcement</field>
+    <field name="view_mode">list,form</field>
+</record>
+<menuitem id="menu_rm_announcements" name="Announcements" parent="menu_rm_root" action="action_rm_announcement" sequence="30"/>
+
+
+
+<record id="view_rm_announcement_list" model="ir.ui.view">
+    <field name="name">rm.announcement.list</field>
+    <field name="model">rm.announcement</field>
+    <field name="arch" type="xml">
+        <list string="Announcements">
+            <field name="name"/>
+            <field name="target_type"/>
+            <field name="date_sent"/>
+            <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'sent'"/>
+        </list>
+    </field>
+</record>
+
+<menuitem id="menu_rm_announcements" name="Announcements" parent="menu_rm_root" action="action_rm_announcement" sequence="30"/>
+
+
+</odoo>

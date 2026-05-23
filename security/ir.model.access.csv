@@ -1,0 +1,16 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_building_landlord,building_landlord,model_rm_building,Rent_Management_System.group_rent_landlord,1,1,1,1
+access_portion_landlord,portion_landlord,model_rm_portion,Rent_Management_System.group_rent_landlord,1,1,1,1
+access_tenant_landlord,tenant_landlord,model_rm_tenant,Rent_Management_System.group_rent_landlord,1,1,1,1
+access_rent_landlord,rent_landlord,model_rm_rent_record,Rent_Management_System.group_rent_landlord,1,1,1,1
+access_announcement_landlord,announcement_landlord,model_rm_announcement,Rent_Management_System.group_rent_landlord,1,1,1,1
+access_plan_landlord,plan_landlord,model_rm_subscription_plan,Rent_Management_System.group_rent_landlord,0,0,0,0
+
+access_building_admin,building_admin,model_rm_building,Rent_Management_System.group_rent_admin,1,1,1,1
+access_portion_admin,portion_admin,model_rm_portion,Rent_Management_System.group_rent_admin,1,1,1,1
+access_tenant_admin,tenant_admin,model_rm_tenant,Rent_Management_System.group_rent_admin,1,1,1,1
+access_rent_admin,rent_admin,model_rm_rent_record,Rent_Management_System.group_rent_admin,1,1,1,1
+access_announcement_admin,announcement_admin,model_rm_announcement,Rent_Management_System.group_rent_admin,1,1,1,1
+access_plan_admin,plan_admin,model_rm_subscription_plan,Rent_Management_System.group_rent_admin,1,1,1,1
+
+access_portion_suggest_wizard,access.portion.suggest.wizard,model_portion_suggest_wizard,base.group_user,1,1,1,1

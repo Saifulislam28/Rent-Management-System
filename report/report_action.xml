@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_tenant_card" model="ir.actions.report">
+        <field name="name">Print Tenant Card</field>
+        <field name="model">rm.tenant</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Rent_Management_System.report_tenant_template</field>
+        <field name="binding_model_id" ref="model_rm_tenant"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+</odoo>

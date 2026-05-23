@@ -1,0 +1,51 @@
+<odoo>
+    <record id="group_rent_landlord" model="res.groups">
+        <field name="name">Rent Management: Landlord</field>
+    </record>
+
+    <record id="group_rent_admin" model="res.groups">
+        <field name="name">Rent Management: Admin</field>
+    </record>
+
+    <record id="building_rule_landlord" model="ir.rule">
+        <field name="name">Landlord Own Buildings</field>
+        <field name="model_id" ref="model_rm_building"/>
+        <field name="domain_force">[('owner_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_rent_landlord'))]"/>
+    </record>
+
+    <record id="portion_rule_landlord" model="ir.rule">
+        <field name="name">Landlord Own Portions</field>
+        <field name="model_id" ref="model_rm_portion"/>
+        <field name="domain_force">[('owner_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_rent_landlord'))]" />
+    </record>
+
+    <record id="tenant_rule_landlord" model="ir.rule">
+        <field name="name">Landlord Own Tenant</field>
+        <field name="model_id" ref="model_rm_tenant"/>
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_rent_landlord'))]" />
+    </record>
+
+     <record id="rent_rule_landlord" model="ir.rule">
+        <field name="name">Landlord Own Rent</field>
+        <field name="model_id" ref="model_rm_tenant"/>
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_rent_landlord'))]" />
+   </record>
+
+    <record id="announcement_rule_landlord" model="ir.rule">
+        <field name="name">Landlord Own Announcement</field>
+        <field name="model_id" ref="model_rm_announcement" />
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_rent_landlord'))]" />
+    </record>
+
+    <record id="plan_rule_block" model="ir.rule">
+        <field name="name">Hide Plans From Landlord</field>
+        <field name="model_id" ref="model_rm_subscription_plan" />
+        <field name="domain_force">[('id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('group_rent_landlord'))]" />
+    </record>
+</odoo>

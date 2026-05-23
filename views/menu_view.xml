@@ -1,0 +1,7 @@
+<odoo>
+    <menuitem id="menu_rm_root" 
+              name="Rent Manager" 
+              sequence="10" 
+              groups="Rent_Management_System.group_rent_admin,Rent_Management_System.group_rent_landlord"/>
+
+</odoo>

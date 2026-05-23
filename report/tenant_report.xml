@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_tenant_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Helvetica'; color: #333;">
+                        
+                        <div style="border-bottom: 3px solid #37d8b8; padding-bottom: 10px; margin-bottom: 20px;">
+                            <h2 style="color: #37d8b8; text-transform: uppercase; font-weight: bold;">
+                                Tenant Identification Card
+                            </h2>
+                            <span class="badge badge-info" style="background-color: #37d8b8;">Official Record</span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <h4 style="border-left: 4px solid #37d8b8; padding-left: 10px; margin-bottom: 15px;">Personal Details</h4>
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td><strong>Full Name:</strong></td>
+                                        <td><span t-field="o.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>CNIC:</strong></td>
+                                        <td><span t-field="o.cnic"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phone:</strong></td>
+                                        <td><span t-field="o.phone"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td><span t-field="o.email"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="col-6">
+                                <h4 style="border-left: 4px solid #37d8b8; padding-left: 10px; margin-bottom: 15px;">Rent Information</h4>
+                                <div style="background-color: #f8f9fa; padding: 15px; border-radius: 10px;">
+                                    <table class="table table-sm table-borderless">
+                                        <tr>
+                                            <td><strong>Building:</strong></td>
+                                            <td><span t-field="o.building_id.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Portion:</strong></td>
+                                            <td><span t-field="o.portion_id.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Monthly Rent:</strong></td>
+                                            <td style="color: #37d8b8; font-weight: bold;">
+                                                <span t-field="o.rent_amount"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Due Day:</strong></td>
+                                            <td><span t-field="o.rent_due_day"/>th of month</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-top: 30px;">
+                            <div class="col-12">
+                                <h4 style="border-left: 4px solid #37d8b8; padding-left: 10px; margin-bottom: 15px;">Payment History</h4>
+                                <table class="table table-bordered table-sm mt-2">
+                                    <thead style="background-color: #37d8b8; color: white;">
+                                        <tr>
+                                            <th>Month</th>
+                                            <th class="text-right">Amount</th>
+                                            <th class="text-center">Status</th>
+                                            <th>Payment Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.rent_record_ids" t-as="record">
+                                            <tr>
+                                                <td><span t-field="record.month"/></td>
+                                                <td class="text-right"><span t-field="record.amount"/></td>
+                                                <td class="text-center">
+                                                    <span t-if="record.is_paid" class="badge badge-success" style="padding: 5px;">PAID</span>
+                                                    <span t-if="not record.is_paid" class="badge badge-danger" style="padding: 5px;">PENDING</span>
+                                                </td>
+                                                <td><span t-field="record.paid_date"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 50px; font-size: 10px; color: #777; text-align: center; border-top: 1px solid #eee; padding-top: 10px;">
+                            This is a computer-generated document. No signature required. 
+                            Generated on: <span t-esc="context_today().strftime('%Y-%m-%d')"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
